@@ -1,5 +1,5 @@
 FROM debian:12
-RUN apt-get update && apt-get install mariadb-server -y
+RUN apt-get update && apt-get install mariadb-server -y && rm -rf /var/lib/apt/lists/*
 RUN mkdir /run/mysqld/ && chown -R mysql:mysql /run/mysqld/
 COPY conf/51-maria.cnf /etc/mysql/mariadb.conf.d/
 COPY tools/setup.sh /usr/local/bin/
