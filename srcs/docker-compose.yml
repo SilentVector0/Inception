@@ -14,6 +14,30 @@ services:
     secrets:
       - db_password
       - db_root_password
+  wordpress:
+    build: requirements/wordpress
+    container_name: wordpress
+    image: wordpress:1.0
+    restart: on-failure
+    volumes:
+      - wordpress_data:/var/www/wordpress
+    networks:
+      - inception_network
+    environment:
+      - WP_USER=${WP_USER}
+      - WP_SUPERUSER=${WP_SUPERUSER}
+      - WP_USER_MAIL=${WP_USER_MAIL}
+      - WP_SUPERUSER_MAIL=${WP_SUPERUSER_MAIL}
+      - WEBSITE_TITLE=${WEBSITE_TITLE}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DOMAIN_NAME=${DOMAIN_NAME}
+    secrets:
+      - wp_user_pass
+      - wp_superuser_pass
+      - db_password
+    depends_on:
+      - mariadb
 
 
 volumes:
@@ -23,6 +47,12 @@ volumes:
       type: none
       o: bind
       device: /home/${USER}/data/mariadb
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/${USER}/data/wordpress
 
 networks:
   inception_network:
@@ -33,3 +63,7 @@ secrets:
     file: ../secrets/db_password.txt
   db_root_password:
     file: ../secrets/db_root_password.txt
+  wp_user_pass:
+    file: ../secrets/wp_user_pass.txt
+  wp_superuser_pass:
+    file: ../secrets/wp_superuser_pass.txt

@@ -12,6 +12,7 @@ up:
 
 dirs:
 	mkdir -p /home/$(USER)/data/mariadb
+	mkdir -p /home/$(USER)/data/wordpress
 
 #destruction
 clean:
