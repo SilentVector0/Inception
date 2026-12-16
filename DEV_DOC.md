@@ -76,3 +76,13 @@ Persistent data is stored on the host machine, outside the repository, in `/home
 - `/home/<login>/data/wordpress`: WordPress website files, created by `make`.
 
 The directories are mounted in the containers through named Docker volumes. Data survives `make down` and `make clean`.
+
+### Changing the WordPress version
+
+If the WordPress version changes, the folder `/home/<login>/data/wordpress` must be emptied. It is filled again automatically at the next launch.
+
+1. `make down`
+2. `sudo rm -rf /home/<login>/data/wordpress`
+3. `make`
+
+Warning: this action deletes the WordPress data.
