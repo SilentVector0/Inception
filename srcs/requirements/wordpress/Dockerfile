@@ -4,5 +4,10 @@ RUN apt-get update && apt-get install php-fpm -y && apt-get install php-mysql -y
 RUN wget https://wordpress.org/wordpress-7.1.5.tar.gz -P /tmp && mkdir /var/www/ \
 && tar -xz -C /var/www/ -f /tmp/wordpress-7.1.5.tar.gz && rm /tmp/wordpress-7.1.5.tar.gz \
 && chown -R www-data:www-data /var/www/wordpress
+RUN wget -O  /usr/local/bin/wp https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar \
+&& chmod +x /usr/local/bin/wp
 COPY conf/www.conf /etc/php/8.2/fpm/pool.d/
-ENTRYPOINT ["php-fpm8.2", "-F"]
+COPY tools/setup_wordpress.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/setup_wordpress.sh
+USER www-data
+ENTRYPOINT ["/usr/local/bin/setup_wordpress.sh"]
