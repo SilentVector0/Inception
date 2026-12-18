@@ -9,5 +9,6 @@ RUN wget -O  /usr/local/bin/wp https://github.com/wp-cli/wp-cli/releases/downloa
 COPY conf/www.conf /etc/php/8.2/fpm/pool.d/
 COPY tools/setup_wordpress.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/setup_wordpress.sh
+RUN sed -i 's|/var/log/php8.2-fpm.log|/proc/self/fd/2|g' /etc/php/8.2/fpm/php-fpm.conf
 USER www-data
 ENTRYPOINT ["/usr/local/bin/setup_wordpress.sh"]
